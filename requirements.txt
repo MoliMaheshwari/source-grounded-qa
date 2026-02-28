@@ -1,0 +1,14 @@
+torch
+sentence-transformers
+faiss-cpu
+numpy
+scikit-learn
+tqdm
+rank-bm25
+datasets
+streamlit
+langchain
+langchain-core
+langchain-community
+langchain-ollama
+pypdf
