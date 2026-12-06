@@ -1,13 +1,9 @@
 from pathlib import Path
-import json
-import subprocess
-
-import faiss
-from sentence_transformers import SentenceTransformer
-
-from src.rag.prompt import RAG_PROMPT
 
 from src.rag.langchain_rag import build_langchain_rag
+from src.rag.ollama import query_ollama
+from src.rag.prompt import RAG_PROMPT, format_context
+from src.retrieval.neural_retriever import NeuralRetriever
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -16,74 +12,50 @@ CORPUS_PATH = PROJECT_ROOT / "data/processed/documents.jsonl"
 MODEL_PATH = PROJECT_ROOT / "models/dual_encoder"
 
 USE_LANGCHAIN = True  # set False to use manual RAG
-
-
-
-def load_corpus():
-    docs = {}
-    with open(CORPUS_PATH, "r", encoding="utf-8") as f:
-        for line in f:
-            record = json.loads(line)
-            docs[record["doc_id"]] = record["text"]
-    return docs
-
-
-def query_ollama(prompt: str):
-    process = subprocess.Popen(
-        ["ollama", "run", "llama3"],
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        encoding="utf-8",
-        errors="ignore"
-    )
-    output, _ = process.communicate(prompt)
-    return output.strip()
-
+USE_HYBRID = True
+USE_RERANK = True
 
 
 def main():
     print("Loading components...")
-    index = faiss.read_index(str(INDEX_DIR / "hnsw.index"))
-
-    with open(INDEX_DIR / "doc_ids.json") as f:
-        doc_ids = json.load(f)
-
-    corpus = load_corpus()
-    encoder = SentenceTransformer(str(MODEL_PATH))
+    retriever = NeuralRetriever(
+        index_path=INDEX_DIR / "hnsw.index",
+        doc_ids_path=INDEX_DIR / "doc_ids.json",
+        corpus_path=CORPUS_PATH,
+        bi_encoder_path=MODEL_PATH,
+        enable_hybrid=USE_HYBRID,
+    )
+    rag_chain = build_langchain_rag() if USE_LANGCHAIN else None
 
     while True:
         question = input("\nAsk a question (or type 'exit'): ")
         if question.lower() == "exit":
             break
 
-        q_emb = encoder.encode([question], convert_to_numpy=True)
-        _, indices = index.search(q_emb, 5)
-
-        context_chunks = []
-        for rank, idx in enumerate(indices[0], start=1):
-            doc_id = doc_ids[idx]
-            context_chunks.append(
-                f"[Document {rank}]\n{corpus[doc_id]}"
-            )
-
-        context = "\n\n".join(context_chunks)
-
-        prompt = RAG_PROMPT.format(
-            context=context,
-            question=question
+        results = retriever.retrieve(
+            question,
+            top_k=5,
+            use_rerank=USE_RERANK,
+            use_hybrid=USE_HYBRID,
+            candidate_k=20,
         )
+        context = format_context(results)
 
-        if USE_LANGCHAIN:
-            rag_chain = build_langchain_rag()
-            answer = rag_chain.invoke({
-                "context": context,
-                "question": question
-            })
-        else:
-            answer = query_ollama(prompt)
-
+        try:
+            if USE_LANGCHAIN:
+                answer = rag_chain.invoke({
+                    "context": context,
+                    "question": question,
+                })
+            else:
+                prompt = RAG_PROMPT.format(
+                    context=context,
+                    question=question,
+                )
+                answer = query_ollama(prompt)
+        except Exception as exc:
+            print(f"\nError generating answer: {exc}")
+            continue
 
         print("\nAnswer:")
         print(answer)

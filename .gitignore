@@ -9,9 +9,9 @@ venv/
 .env/
 
 # Large artifacts
-models/
-indexes/
-data/processed/
+/models/
+/indexes/
+/data/processed/
 
 # OS
 .DS_Store

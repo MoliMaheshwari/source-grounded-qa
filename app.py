@@ -1,108 +1,42 @@
-import json
-import subprocess
 from pathlib import Path
 
 import streamlit as st
-import faiss
-from sentence_transformers import SentenceTransformer
 
-from src.rag.prompt import RAG_PROMPT
 from src.rag.langchain_rag import build_langchain_rag
-
-
-
-
-if "user_index" not in st.session_state:
-    st.session_state.user_index = None
-
-if "user_chunks" not in st.session_state:
-    st.session_state.user_chunks = None
-
+from src.rag.ollama import query_ollama
+from src.rag.prompt import RAG_PROMPT, format_context
+from src.retrieval.neural_retriever import NeuralRetriever
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 INDEX_DIR = PROJECT_ROOT / "indexes"
 CORPUS_PATH = PROJECT_ROOT / "data" / "processed" / "documents.jsonl"
 MODEL_PATH = PROJECT_ROOT / "models" / "dual_encoder"
 
-
-
-@st.cache_resource
-def load_encoder_and_rag():
-    encoder = SentenceTransformer(str(MODEL_PATH))
-    rag_chain = build_langchain_rag()
-    return encoder, rag_chain
-
-
-@st.cache_resource
-def load_wiki_resources():
-    index = faiss.read_index(str(INDEX_DIR / "hnsw.index"))
-
-    with open(INDEX_DIR / "doc_ids.json", "r") as f:
-        doc_ids = json.load(f)
-
-    corpus = {}
-    with open(CORPUS_PATH, "r", encoding="utf-8") as f:
-        for line in f:
-            record = json.loads(line)
-            corpus[record["doc_id"]] = record["text"]
-
-    return index, doc_ids, corpus
-
-
-
-def query_ollama(prompt: str):
-    process = subprocess.Popen(
-        ["ollama", "run", "llama3"],
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        encoding="utf-8",
-        errors="ignore"
-    )
-    output, _ = process.communicate(prompt)
-    return output.strip()
-
-
-
-def read_uploaded_file(uploaded_file):
-    if uploaded_file.type == "application/pdf":
-        from pypdf import PdfReader
-        reader = PdfReader(uploaded_file)
-        return "\n".join(
-            page.extract_text() or "" for page in reader.pages
-        )
-    else:
-        return uploaded_file.read().decode("utf-8", errors="ignore")
-
-
-
-def chunk_text(text, chunk_size=300, overlap=50):
-    words = text.split()
-    chunks = []
-    start = 0
-
-    while start < len(words):
-        end = start + chunk_size
-        chunks.append(" ".join(words[start:end]))
-        start += chunk_size - overlap
-
-    return chunks
-
-
-
 st.set_page_config(
     page_title="Source-Grounded Question Answering",
     page_icon="🔎",
-    layout="centered"
+    layout="centered",
 )
+
+
+@st.cache_resource
+def load_pipeline():
+    retriever = NeuralRetriever(
+        index_path=INDEX_DIR / "hnsw.index",
+        doc_ids_path=INDEX_DIR / "doc_ids.json",
+        corpus_path=CORPUS_PATH,
+        bi_encoder_path=MODEL_PATH,
+    )
+    rag_chain = build_langchain_rag()
+    return retriever, rag_chain
+
 
 st.title("🔎 Source-Grounded Question Answering")
 
 st.markdown(
     """
 An end-to-end **Retrieval-Augmented Generation (RAG)** system that combines  
-neural retrieval, FAISS indexing, and **grounded answer generation**.
+neural retrieval, FAISS HNSW indexing, cross-encoder re-ranking, and **grounded answer generation**.
 
 - Answers are generated **only from retrieved sources**
 - The system **refuses** to answer when information is missing
@@ -110,8 +44,7 @@ neural retrieval, FAISS indexing, and **grounded answer generation**.
 """
 )
 
-encoder, rag_chain = load_encoder_and_rag()
-
+retriever, rag_chain = load_pipeline()
 
 st.markdown("## 🌍 Ask Questions Over Wikipedia Corpus")
 
@@ -119,114 +52,47 @@ rag_mode = st.radio(
     "RAG Orchestration Mode",
     options=["LangChain", "Custom (Manual)"],
     index=0,
-    help="Both modes use the same retriever and Ollama LLM. LangChain is used only for orchestration."
+    help="Both modes use the same retriever and Ollama LLM. LangChain is used only for orchestration.",
+)
+use_hybrid = st.checkbox(
+    "Enable Hybrid Retrieval (BM25 + FAISS RRF)",
+    value=True,
+    help="Fuses lexical BM25 and dense FAISS candidates via Reciprocal Rank Fusion.",
+)
+use_rerank = st.checkbox(
+    "Enable Cross-Encoder Re-ranking (top-20 → top-5)",
+    value=True,
+    help="Re-ranks top-20 retrieved candidates with cross-encoder/ms-marco-MiniLM-L-6-v2.",
 )
 
 query = st.text_input("Enter your question:")
 
 if query:
     with st.spinner("Retrieving documents and generating answer..."):
-        index, doc_ids, corpus = load_wiki_resources()
+        results = retriever.retrieve(
+            query,
+            top_k=5,
+            use_rerank=use_rerank,
+            use_hybrid=use_hybrid,
+            candidate_k=20,
+        )
+        context = format_context(results)
 
-        q_emb = encoder.encode([query], convert_to_numpy=True)
-        _, indices = index.search(q_emb, 5)
+        try:
+            if rag_mode == "Custom (Manual)":
+                prompt = RAG_PROMPT.format(context=context, question=query)
+                answer = query_ollama(prompt)
+            else:
+                answer = rag_chain.invoke({"context": context, "question": query})
+        except Exception as exc:
+            st.error(f"Failed to generate answer: {exc}")
+            answer = None
 
-        context_blocks = []
-        for rank, idx in enumerate(indices[0], start=1):
-            doc_id = doc_ids[idx]
-            context_blocks.append(
-                f"[Document {rank}]\n{corpus[doc_id]}"
-            )
-
-        context = "\n\n".join(context_blocks)
-
-        if rag_mode == "Custom (Manual)":
-            prompt = RAG_PROMPT.format(
-                context=context,
-                question=query
-            )
-            answer = query_ollama(prompt)
-        else:
-            answer = rag_chain.invoke({
-                "context": context,
-                "question": query
-            })
-
-    st.subheader("Answer")
-    st.write(answer)
+    if answer is not None:
+        st.subheader("Answer")
+        st.write(answer)
 
     with st.expander("📚 Retrieved Context"):
-        for i, block in enumerate(context_blocks, start=1):
-            st.markdown(f"**Document {i}**")
-            st.write(block.replace(f"[Document {i}]", "").strip())
-
-
-# ============================================================
-# USER-UPLOADED RAG (OPTIONAL DEMO MODE)
-# ============================================================
-# st.markdown("## 📄 Optional Demo: Ask Questions Over Your Own Document")
-
-# st.caption(
-#     "This mode builds a temporary FAISS index over your uploaded document. "
-#     "It is intended for demonstration only and is not part of the evaluated system."
-# )
-
-# uploaded_file = st.file_uploader(
-#     "Upload a text or PDF file",
-#     type=["txt", "md", "pdf"]
-# )
-
-# # ----------------------------
-# # Build index ONCE per upload
-# # ----------------------------
-# if uploaded_file and st.session_state.user_index is None:
-#     raw_text = read_uploaded_file(uploaded_file)
-
-#     if not raw_text.strip():
-#         st.error("Could not extract text from the uploaded document.")
-#     else:
-#         chunks = chunk_text(raw_text)
-
-#         if len(chunks) == 0:
-#             st.error("Document is too short to index.")
-#         else:
-#             st.session_state.user_chunks = chunks
-
-#             embeddings = encoder.encode(chunks, convert_to_numpy=True)
-#             faiss.normalize_L2(embeddings)
-
-#             dim = embeddings.shape[1]
-#             index = faiss.IndexFlatIP(dim)
-#             index.add(embeddings)
-
-#             st.session_state.user_index = index
-
-#             st.success(f"Indexed {len(chunks)} chunks from uploaded document.")
-
-# # ----------------------------
-# # Ask question
-# # ----------------------------
-# if st.session_state.user_index is not None:
-#     user_query = st.text_input("Ask a question about the uploaded document:")
-
-#     if user_query:
-#         with st.spinner("Generating answer from uploaded document..."):
-#             q_emb = encoder.encode([user_query], convert_to_numpy=True)
-#             faiss.normalize_L2(q_emb)
-
-#             _, indices = st.session_state.user_index.search(q_emb, 5)
-
-#             context_chunks = [
-#                 f"[Chunk {i+1}]\n{st.session_state.user_chunks[idx]}"
-#                 for i, idx in enumerate(indices[0])
-#             ]
-
-#             context = "\n\n".join(context_chunks)
-
-#             answer = rag_chain.invoke({
-#                 "context": context,
-#                 "question": user_query
-#             })
-
-#         st.subheader("Answer (from uploaded document)")
-#         st.write(answer)
+        for r in results:
+            st.markdown(f"**Document {r['rank']}** (doc_id={r['doc_id']}, score={r['score']:.4f})")
+            st.write(r["text"])

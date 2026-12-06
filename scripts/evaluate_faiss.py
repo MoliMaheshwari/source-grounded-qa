@@ -43,7 +43,7 @@ def main():
 
             results = [
                 {"doc_id": doc_ids[i]}
-                for i in indices[0]
+                for i in indices[0] if i != -1
             ]
 
             for k in recalls:

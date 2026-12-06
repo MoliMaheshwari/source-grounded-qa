@@ -6,16 +6,19 @@ import faiss
 from tqdm import tqdm
 
 from sentence_transformers import SentenceTransformer, CrossEncoder
+from src.data.load_corpus import load_corpus_map
 from src.evaluation.metrics import recall_at_k, mean_reciprocal_rank
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+CORPUS_PATH = PROJECT_ROOT / "data" / "processed" / "documents.jsonl"
 QUERY_PATH = PROJECT_ROOT / "data" / "processed" / "queries.jsonl"
 INDEX_DIR = PROJECT_ROOT / "indexes"
 MODEL_PATH = PROJECT_ROOT / "models" / "dual_encoder"
 
 
 def main():
-    print("Loading FAISS index...")
+    print("Loading corpus and FAISS index...")
+    corpus = load_corpus_map(str(CORPUS_PATH))
     index = faiss.read_index(str(INDEX_DIR / "hnsw.index"))
 
     with open(INDEX_DIR / "doc_ids.json", "r") as f:
@@ -41,17 +44,16 @@ def main():
             start = time.time()
             _, indices = index.search(query_emb, 20)
 
-            candidate_ids = indices[0]
-            candidate_texts = [
-                doc_ids[i] for i in candidate_ids
+            candidate_doc_ids = [
+                doc_ids[i] for i in indices[0] if i != -1
             ]
 
             # Step 2: Cross-encoder re-ranking
-            pairs = [(query, str(doc_id)) for doc_id in candidate_texts]
+            pairs = [(query, corpus[doc_id]) for doc_id in candidate_doc_ids]
             scores = cross_encoder.predict(pairs)
 
             ranked = sorted(
-                zip(candidate_ids, scores),
+                zip(candidate_doc_ids, scores),
                 key=lambda x: x[1],
                 reverse=True
             )
@@ -59,8 +61,8 @@ def main():
             latencies.append(time.time() - start)
 
             results = [
-                {"doc_id": doc_ids[i]}
-                for i, _ in ranked[:10]
+                {"doc_id": doc_id}
+                for doc_id, _ in ranked[:10]
             ]
 
             for k in recalls:

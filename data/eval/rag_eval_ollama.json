@@ -1,0 +1,977 @@
+{
+  "metrics": {
+    "backend": "ollama",
+    "model": "llama3.2:3b",
+    "hybrid": true,
+    "reranked": true,
+    "num_answerable": 30,
+    "num_unanswerable": 30,
+    "context_recall_at_k": 0.9333333333333333,
+    "answerable_response_rate": 0.6333333333333333,
+    "valid_citation_rate": 0.5666666666666667,
+    "unanswerable_refusal_accuracy": 1.0,
+    "avg_generation_latency_ms": 12504.340108235678
+  },
+  "samples": [
+    {
+      "query_id": "ans_0",
+      "query": "What was the first Anglican Communion Primates' Meeting?",
+      "answerable": true,
+      "relevant_doc_id": 15301,
+      "retrieved_doc_ids": [
+        15301,
+        9639,
+        9642,
+        15198,
+        9638
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_1",
+      "query": "What are the uses of algae?",
+      "answerable": true,
+      "relevant_doc_id": 2635,
+      "retrieved_doc_ids": [
+        2628,
+        2640,
+        2635,
+        2591,
+        2643
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to the provided context, algae have the following uses:\n\n1. Monitoring pollution in aquatic systems (Document 1)\n2. Capturing fertilizers in runoff from farms (Document 2)\n3. As fertilizers (Document 2)\n4. As soil conditioners (Document 3)\n5. As livestock feed (Document 3)\n6. Bioremediation or pollution control (Document 4)\n7. Producing algae fuels (Document 4)\n8. Producing chemicals used in industrial processes (Document 4)\n9. Medical applications (Document 4)\n10. Scientific applications (Document 4)\n11. Carbon sequestration to mitigate climate change (Document 4)\n12. Creating bioplastics, including hybrid plastics, cellulose-based plastics, poly-lactic acid, and bio-polyethylene (Document 5)\n\nDocument numbers used:\n\n[1], [2], [3], [4], [5]"
+    },
+    {
+      "query_id": "ans_2",
+      "query": "What is the result of overuse of the senses or of digestion?",
+      "answerable": true,
+      "relevant_doc_id": 567,
+      "retrieved_doc_ids": [
+        567,
+        10311,
+        10312,
+        14969,
+        10304
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the result of overuse of the senses or of digestion is sleep."
+    },
+    {
+      "query_id": "ans_3",
+      "query": "What is the name of the program that IBM OS/360 uses to generate code?",
+      "answerable": true,
+      "relevant_doc_id": 17872,
+      "retrieved_doc_ids": [
+        17872,
+        17877,
+        19312,
+        19365,
+        17829
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the program that IBM OS/360 uses to generate code is called a \"macro assembler program\"."
+    },
+    {
+      "query_id": "ans_4",
+      "query": "What is the name of the taxonomic work that Lindley wrote?",
+      "answerable": true,
+      "relevant_doc_id": 6372,
+      "retrieved_doc_ids": [
+        6372,
+        10173,
+        6373,
+        2597,
+        12854
+      ],
+      "refused": true,
+      "valid_citation": true,
+      "answer": "Document 1 states that John Lindley wrote \"An Introduction to the Natural System of Botany\" (1830) and also mentions his first taxonomic work, but it does not specify the name of the work.\n\nHowever, Document 2 mentions that \"Apiaceae was first described by John Lindley in 1836\", but it does not specify the name of the work.\n\nDocument 3 does not mention the name of the work, but it does mention that Lindley had greatly expanded and refined the treatment of monocots by 1846.\n\nDocument 4 does not mention Lindley's work.\n\nDocument 5 does not mention Lindley's work.\n\nI don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_5",
+      "query": "What is the name of the drug that is used to induce medical abortion?",
+      "answerable": true,
+      "relevant_doc_id": 5670,
+      "retrieved_doc_ids": [
+        5670,
+        5662,
+        5674,
+        5690,
+        5672
+      ],
+      "refused": false,
+      "valid_citation": false,
+      "answer": "The name of the drug used to induce medical abortion is mifepristone (also known as RU-486)."
+    },
+    {
+      "query_id": "ans_6",
+      "query": "Which mountain ranges are in the country?",
+      "answerable": true,
+      "relevant_doc_id": 5184,
+      "retrieved_doc_ids": [
+        10463,
+        17397,
+        10479,
+        10480,
+        5355
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_7",
+      "query": "What is the name of the museum that sponsored the Apollo 50 Festival?",
+      "answerable": true,
+      "relevant_doc_id": 3308,
+      "retrieved_doc_ids": [
+        3308,
+        3297,
+        1703,
+        1523,
+        1505
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the Smithsonian Institute's National Air and Space Museum and NASA sponsored the \"Apollo 50 Festival\"."
+    },
+    {
+      "query_id": "ans_8",
+      "query": "What is the density of the dense material surrounding UCHII regions?",
+      "answerable": true,
+      "relevant_doc_id": 17751,
+      "retrieved_doc_ids": [
+        17751,
+        9488,
+        9524,
+        3527,
+        4250
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_9",
+      "query": "What was the major cereals in Greece and Rome?",
+      "answerable": true,
+      "relevant_doc_id": 2447,
+      "retrieved_doc_ids": [
+        2447,
+        10967,
+        1046,
+        15343,
+        8618
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the major cereals in Greece and Rome were wheat, emmer, and barley."
+    },
+    {
+      "query_id": "ans_10",
+      "query": "What did the Senate control of the provinces?",
+      "answerable": true,
+      "relevant_doc_id": 16235,
+      "retrieved_doc_ids": [
+        16235,
+        16232,
+        16234,
+        16246,
+        16243
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the Senate controlled North Africa, Illyria, and Macedonia, which are strategic regions with several legions."
+    },
+    {
+      "query_id": "ans_11",
+      "query": "What is the mnemonic used for?",
+      "answerable": true,
+      "relevant_doc_id": 17856,
+      "retrieved_doc_ids": [
+        17857,
+        17844,
+        17845,
+        17856,
+        17859
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_12",
+      "query": "What is the name of the person who ascribed the method to Isaac Newton?",
+      "answerable": true,
+      "relevant_doc_id": 12979,
+      "retrieved_doc_ids": [
+        12979,
+        18300,
+        15869,
+        13269,
+        18286
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_13",
+      "query": "What is the nearest railway station to Andorre-L'Hospitalet?",
+      "answerable": true,
+      "relevant_doc_id": 2068,
+      "retrieved_doc_ids": [
+        2068,
+        7546,
+        2409,
+        16611,
+        11919
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the nearest railway station to Andorre-L'Hospitalet is Andorre-L'Hospitalet station itself, which is east of Andorra and on the -gauge line from Latour-de-Carol to Toulouse and Paris.\n\n[Document 1]"
+    },
+    {
+      "query_id": "ans_14",
+      "query": "What was the name of the book that Crowley privately published 100 copies of his poem Aceldama: A Place to Bury Strangers In?",
+      "answerable": true,
+      "relevant_doc_id": 14160,
+      "retrieved_doc_ids": [
+        14160,
+        14181,
+        14200,
+        14161,
+        14198
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the book that Crowley privately published 100 copies of his poem Aceldama: A Place to Bury Strangers In was issued by Leonard Smithers."
+    },
+    {
+      "query_id": "ans_15",
+      "query": "What is the emotional effect of anxiety?",
+      "answerable": true,
+      "relevant_doc_id": 9716,
+      "retrieved_doc_ids": [
+        9716,
+        9715,
+        9714,
+        9707,
+        9717
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the emotional effects of anxiety may include \"feelings of apprehension or dread, trouble concentrating, feeling tense or jumpy, anticipating the worst, irritability, restlessness, watching (and waiting) for signs (and occurrences) of danger, and, feeling like your mind's gone blank\" as well as \"nightmares/bad dreams, obsessions about sensations, d\u00e9j\u00e0 vu, a trapped-in-your-mind feeling, and feeling like everything is scary.\" It may also include a vague experience and feeling of helplessness.\n\n[Document 1]"
+    },
+    {
+      "query_id": "ans_16",
+      "query": "What is the purpose of a revision of the faulty Circular T?",
+      "answerable": true,
+      "relevant_doc_id": 746,
+      "retrieved_doc_ids": [
+        746,
+        745,
+        17362,
+        5646,
+        14611
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the purpose of a revision of the faulty Circular T is to correct errors in publication."
+    },
+    {
+      "query_id": "ans_17",
+      "query": "What was the first time the Academy moved the ceremony to Sundays?",
+      "answerable": true,
+      "relevant_doc_id": 687,
+      "retrieved_doc_ids": [
+        687,
+        686,
+        725,
+        696,
+        698
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_18",
+      "query": "What do Iodine and T4 stimulate?",
+      "answerable": true,
+      "relevant_doc_id": 2262,
+      "retrieved_doc_ids": [
+        2262,
+        9406,
+        3083,
+        9384,
+        9378
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, Iodine and T4 stimulate the spectacular apoptosis (programmed cell death) of the cells of the larval gills, tail, and fins, leading to the evolution of nervous systems and transforming the aquatic, vegetarian tadpole into the terrestrial, carnivorous frog with better neurological, visuospatial, olfactory, and cognitive abilities for hunting."
+    },
+    {
+      "query_id": "ans_19",
+      "query": "How many jobs have been created since 2003?",
+      "answerable": true,
+      "relevant_doc_id": 5096,
+      "retrieved_doc_ids": [
+        5096,
+        13835,
+        227,
+        2467,
+        13437
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, more than 100,000 jobs have been created since 2003."
+    },
+    {
+      "query_id": "ans_20",
+      "query": "What is the goal of the Southern Gas Corridor?",
+      "answerable": true,
+      "relevant_doc_id": 5388,
+      "retrieved_doc_ids": [
+        5388,
+        5391,
+        12668,
+        13490,
+        12645
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the goal of the Southern Gas Corridor is to reduce the European Union's dependency on Russian gas."
+    },
+    {
+      "query_id": "ans_21",
+      "query": "What is the name of the public sea baths?",
+      "answerable": true,
+      "relevant_doc_id": 11898,
+      "retrieved_doc_ids": [
+        11898,
+        6747,
+        7334,
+        9653,
+        7328
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_22",
+      "query": "Who was the infant's mother?",
+      "answerable": true,
+      "relevant_doc_id": 14406,
+      "retrieved_doc_ids": [
+        1660,
+        14396,
+        18155,
+        17914,
+        18982
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_23",
+      "query": "What is the name of the school that is based on ancient classifications of these works?",
+      "answerable": true,
+      "relevant_doc_id": 601,
+      "retrieved_doc_ids": [
+        601,
+        13863,
+        602,
+        606,
+        13885
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "ans_24",
+      "query": "What did Marx view as insecure?",
+      "answerable": true,
+      "relevant_doc_id": 13370,
+      "retrieved_doc_ids": [
+        13370,
+        12252,
+        59,
+        11523,
+        12253
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, Marx viewed specialized jobs as insecure, since the worker is expendable as soon as costs rise and technology can replace more expensive human labor.\n\n[Document 1, paragraph 2]"
+    },
+    {
+      "query_id": "ans_25",
+      "query": "What year did Davis appointed several generals to defend Confederate lines from the Mississippi River east to the Allegheny Mountains?",
+      "answerable": true,
+      "relevant_doc_id": 4695,
+      "retrieved_doc_ids": [
+        4695,
+        4697,
+        8242,
+        4699,
+        4708
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, Davis appointed several generals to defend Confederate lines from the Mississippi River east to the Allegheny Mountains in the summer of 1861."
+    },
+    {
+      "query_id": "ans_26",
+      "query": "What is the name of the species that was first reported in 1999?",
+      "answerable": true,
+      "relevant_doc_id": 17269,
+      "retrieved_doc_ids": [
+        17269,
+        19124,
+        10118,
+        17785,
+        11931
+      ],
+      "refused": false,
+      "valid_citation": false,
+      "answer": "The name of the species that was first reported in 1999 is A. europaeus."
+    },
+    {
+      "query_id": "ans_27",
+      "query": "What was the name of the person who refused the knighthood?",
+      "answerable": true,
+      "relevant_doc_id": 15546,
+      "retrieved_doc_ids": [
+        15546,
+        15552,
+        716,
+        7054,
+        715
+      ],
+      "refused": false,
+      "valid_citation": false,
+      "answer": "The person who refused the knighthood was Alexander Mackenzie."
+    },
+    {
+      "query_id": "ans_28",
+      "query": "What is the minimum-B trap?",
+      "answerable": true,
+      "relevant_doc_id": 16855,
+      "retrieved_doc_ids": [
+        16855,
+        9401,
+        16861,
+        16853,
+        16862
+      ],
+      "refused": false,
+      "valid_citation": true,
+      "answer": "According to Document 1, the minimum-B trap is a type of trap that can be used to hold antihydrogen atoms in place for a relatively long time. It is created by a combination of mirror and multipole fields, and is capable of trapping antihydrogen atoms for about a sixth of a second."
+    },
+    {
+      "query_id": "ans_29",
+      "query": "How many days did the 2021 Ashes series last?",
+      "answerable": true,
+      "relevant_doc_id": 12963,
+      "retrieved_doc_ids": [
+        12963,
+        12964,
+        12968,
+        12879,
+        12880
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_0",
+      "query": "What is the official currency of the Martian Federation?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        12315,
+        15489,
+        5094,
+        4113,
+        994
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_1",
+      "query": "In what year did the Lunar Parliament pass the Low-Gravity Commerce Act?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        5763,
+        3316,
+        3332,
+        19564,
+        3331
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_2",
+      "query": "Who won the 2094 Nobel Prize in Quantum Gastronomy?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        16533,
+        4021,
+        4023,
+        7757,
+        5004
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_3",
+      "query": "What is the maximum speed limit on the Trans-Atlantic Hyperloop opened in 2041?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        3343,
+        4280,
+        11063,
+        7737,
+        4287
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_4",
+      "query": "Which programming language was created by Zephyrus Vance at CERN in 2038?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        3193,
+        16851,
+        17881,
+        19302,
+        19422
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_5",
+      "query": "What is the capital city of the fictional nation of Valdoria?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        17552,
+        6693,
+        15378,
+        17430,
+        6692
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_6",
+      "query": "How many moons orbit the exoplanet Kepler-9999z?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        6473,
+        6614,
+        6599,
+        3344,
+        6437
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_7",
+      "query": "Who served as the first Prime Minister of Antarctica?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        16452,
+        15533,
+        10013,
+        19946,
+        5036
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_8",
+      "query": "What is the boiling point of liquid unobtanium at sea level?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        3526,
+        2739,
+        11165,
+        17670,
+        2740
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_9",
+      "query": "Which treaty ended the First Orbital Solar War?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        15752,
+        16431,
+        16444,
+        19803,
+        5837
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_10",
+      "query": "What is the atomic number of the synthetic element Neptunium-Alpha-9?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        9306,
+        3643,
+        9277,
+        9367,
+        3496
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_11",
+      "query": "Who composed the symphony Echoes of Europa for the 2050 Olympics?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        631,
+        627,
+        2579,
+        632,
+        3391
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_12",
+      "query": "What is the population of New Atlantis in the Mariana Trench?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        11226,
+        4587,
+        12746,
+        4487,
+        6720
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_13",
+      "query": "Which airline operates the daily supersonic shuttle between Tokyo and Mars Base One?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        15498,
+        3410,
+        5113,
+        15497,
+        19837
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_14",
+      "query": "In what city is the headquarters of the Global Teleportation Authority located?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        7493,
+        3177,
+        8045,
+        15395,
+        7489
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_15",
+      "query": "Who invented the handheld cold-fusion espresso machine in 2034?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        19772,
+        16852,
+        17380,
+        4997,
+        16857
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_16",
+      "query": "What is the official language of the Underwater Republic of Lemuria?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        18965,
+        4594,
+        5414,
+        4092,
+        5246
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_17",
+      "query": "How tall is the Skyscraper of Babylon completed in 2045?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        15971,
+        3113,
+        16926,
+        16885,
+        12470
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_18",
+      "query": "Which university awarded the first doctorate in Telepathic Linguistics?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        1891,
+        894,
+        13270,
+        590,
+        7770
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_19",
+      "query": "What is the primary export of the Asteroid Belt Mining Guild?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        6535,
+        6532,
+        6496,
+        6549,
+        6534
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_20",
+      "query": "Who authored the 2048 constitutional amendment on android voting rights?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        11103,
+        16445,
+        17133,
+        4730,
+        464
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_21",
+      "query": "What is the standard voltage of household plasma outlets in New Geneva?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        17625,
+        3840,
+        13074,
+        9107,
+        16853
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_22",
+      "query": "Which museum houses the original blueprint of the Warp Drive Prototype Mk-IV?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        10396,
+        17368,
+        7561,
+        6778,
+        16166
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_23",
+      "query": "How many teams compete in the Interplanetary Zero-G Cricket League?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        2109,
+        13485,
+        13472,
+        5139,
+        2108
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_24",
+      "query": "What is the average annual rainfall in the Sahara Glass Dome?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        972,
+        9998,
+        7457,
+        4484,
+        15452
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_25",
+      "query": "Who directed the 2039 documentary Inside the Core of Jupiter?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        3800,
+        3312,
+        3313,
+        3755,
+        3791
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_26",
+      "query": "Which enzyme is responsible for photosynthesis in silicon-based Martian moss?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        9166,
+        10221,
+        19165,
+        17725,
+        18134
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_27",
+      "query": "What is the minimum age to pilot a commercial fusion airship in Canada?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        3436,
+        4796,
+        2060,
+        3425,
+        1027
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_28",
+      "query": "In what year did the Pacific Floating City declare independence?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        5166,
+        19104,
+        19260,
+        11131,
+        16438
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    },
+    {
+      "query_id": "unans_29",
+      "query": "What is the mascot of the University of Titan on Saturn's largest moon?",
+      "answerable": false,
+      "relevant_doc_id": null,
+      "retrieved_doc_ids": [
+        9097,
+        2771,
+        16512,
+        19506,
+        6468
+      ],
+      "refused": true,
+      "valid_citation": false,
+      "answer": "I don't have enough information to answer this question."
+    }
+  ]
+}

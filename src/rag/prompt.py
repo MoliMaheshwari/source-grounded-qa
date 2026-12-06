@@ -19,3 +19,10 @@ Question:
 
 Answer:
 """
+
+
+def format_context(results: list[dict]) -> str:
+    """Format retrieved document dicts into numbered [Document N] context blocks."""
+    return "\n\n".join(
+        f"[Document {r['rank']}]\n{r['text']}" for r in results
+    )
